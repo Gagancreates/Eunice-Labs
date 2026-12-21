@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import ReactMarkdown from 'react-markdown';
+import ReactMarkdown, { type Components } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
@@ -13,6 +13,32 @@ interface BlogContentProps {
   content: string;
 }
 
+// An image can carry a phone-sized version in its markdown title:
+// ![alt](/blog-images/chart.svg "mobile:/blog-images/chart.mobile.svg")
+const markdownComponents: Components = {
+  img: ({ src, alt, title }) => {
+    const source = typeof src === 'string' ? src : undefined;
+    const mobile = title?.startsWith('mobile:') ? title.slice('mobile:'.length).trim() : undefined;
+    const img = (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={source} alt={alt ?? ''} title={mobile ? undefined : title} loading="lazy" />
+    );
+    if (!mobile) return img;
+    return (
+      <picture>
+        <source media="(max-width: 640px)" srcSet={mobile} />
+        {img}
+      </picture>
+    );
+  },
+  // Wide tables scroll sideways on phones instead of squashing their columns
+  table: ({ children }) => (
+    <div className="table-scroll">
+      <table>{children}</table>
+    </div>
+  ),
+};
+
 const BlogContent: React.FC<BlogContentProps> = ({ content }) => {
   return (
     <div className="obsidian-theme">
@@ -20,6 +46,7 @@ const BlogContent: React.FC<BlogContentProps> = ({ content }) => {
         <ReactMarkdown
           remarkPlugins={[remarkGfm, remarkMath]}
           rehypePlugins={[rehypeKatex, rehypeHighlight]}
+          components={markdownComponents}
         >
           {content}
         </ReactMarkdown>
@@ -258,6 +285,25 @@ const BlogContent: React.FC<BlogContentProps> = ({ content }) => {
         }
 
         /* TABLES */
+        .markdown-content .table-scroll {
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+          margin: 2rem 0;
+        }
+
+        .markdown-content .table-scroll table {
+          margin: 0;
+        }
+
+        @media (max-width: 640px) {
+          .markdown-content .table-scroll th,
+          .markdown-content .table-scroll td {
+            padding: 0.55rem 0.6rem !important;
+            font-size: 0.8rem;
+            line-height: 1.35;
+          }
+        }
+
         .markdown-content table {
           width: 100%;
           border-collapse: collapse;

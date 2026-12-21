@@ -1,6 +1,6 @@
 # Xtron: Building a Self-Evolving Coding Harness
 
-![Xtron in numbers: 4 fixes proposed, 0 proven, 53% saved by one fixed rule](/blog-images/xtron-summary.svg)
+![Xtron in numbers: 4 fixes proposed, 0 proven, 53% saved by one fixed rule](/blog-images/xtron-summary.svg "mobile:/blog-images/xtron-summary.mobile.svg")
 
 What if your coding agent got a little better every time you used it? Not by fine-tuning the model, just by learning from its own logs: noticing where it keeps wasting tokens in *your* repo and quietly fixing that.
 
@@ -24,7 +24,7 @@ Xtron is an extension for [Pi](https://github.com/earendil-works/pi), a minimal 
 
 Here's the loop it runs between sessions:
 
-![The Xtron learning loop: log, spot, propose, trial, decide](/blog-images/xtron-loop.svg)
+![The Xtron learning loop: log, spot, propose, trial, decide](/blog-images/xtron-loop.svg "mobile:/blog-images/xtron-loop.mobile.svg")
 
 Think of it like A/B testing, but for your agent's habits. Xtron finds a struggle that keeps showing up (say, huge `cat` outputs), proposes a small fix (trim them), then turns the fix **on** in some sessions and **off** in others. If the "on" sessions are clearly cheaper, the fix stays. If not, it's dropped.
 
@@ -34,7 +34,7 @@ Sounds reasonable, right? Let's see what happened.
 
 Before looking at the learner, look at the bill. Across all 16 sessions:
 
-![Cost breakdown: re-reading cached chat is 48% of the cost](/blog-images/xtron-cost-breakdown.svg)
+![Cost breakdown: re-reading cached chat is 48% of the cost](/blog-images/xtron-cost-breakdown.svg "mobile:/blog-images/xtron-cost-breakdown.mobile.svg")
 
 Notice something? **Almost half the money went on re-reading the chat.**
 
@@ -61,7 +61,7 @@ That `cat` number looks great, but it isn't real. Earlier in the trial it was ar
 
 But the bigger problem isn't noise. It's **scale**:
 
-![The learner trimmed about 65 thousand tokens while about 200 million were re-read](/blog-images/xtron-scale.svg)
+![The learner trimmed about 65 thousand tokens while about 200 million were re-read](/blog-images/xtron-scale.svg "mobile:/blog-images/xtron-scale.mobile.svg")
 
 All the trimming together removed about **65k tokens**. In the same three weeks, the model re-read about **200M tokens** of cached chat. The learner was carefully optimizing something roughly 3,000 times smaller than the real cost.
 
@@ -75,13 +75,13 @@ Plain Pi does something similar, but only when the model's window is nearly full
 
 Before switching it on, I replayed all 16 past sessions at different limits to pick a number:
 
-![Estimated cost by shortening limit, with 200k giving \$67 to \$77](/blog-images/xtron-threshold.svg)
+![Estimated cost by shortening limit, with 200k giving \$67 to \$77](/blog-images/xtron-threshold.svg "mobile:/blog-images/xtron-threshold.mobile.svg")
 
 Why not just go as low as possible? Because every shortening has a cost too. The summary itself costs money, and after it the model often has to re-read files it had already seen. Go too low (100k) and it fires so often that it can cost *more* than never shortening at all. 200k was the sweet spot: a big saving, with only 10 to 12 shortenings across all 16 sessions.
 
 Then it ran for real, in my biggest session: a 3-hour UI redesign, 340 turns and 369 tool calls, which got merged.
 
-![Context size over the session with and without shortening](/blog-images/xtron-context.svg)
+![Context size over the session with and without shortening](/blog-images/xtron-context.svg "mobile:/blog-images/xtron-context.mobile.svg")
 
 - It shortened **4 times**, each time from about 200–214k tokens down to about 45k. The summaries cost \$1.88 in total.
 - **The session cost \$20.86.** Replaying it without shortening gives about **\$44.46**, with the chat growing to about 730k tokens. That's roughly **53% saved**.

@@ -53,13 +53,10 @@ const App: React.FC = () => {
       <Section id="focus" title="Current Focus">
         <div className="bg-lab-card p-8 md:p-12 shadow-sm border border-transparent hover:border-lab-accent/10 transition-colors">
           <p className="font-serif text-lg md:text-2xl leading-relaxed text-lab-text mb-6">
-            We are currently focused on <span className="text-lab-accent italic">agent harnesses</span>, <span className="text-lab-accent italic">self-improvement</span> and <span className="text-lab-accent italic">reinforcement learning</span>: how agents get better at real work, both around the model and inside it.
-          </p>
-          <p className="font-sans text-lab-text/70 leading-relaxed max-w-2xl mb-4">
-            On the harness side, we are studying the tool-use loops, context and memory that decide an agent&apos;s cost and reliability over long tasks, and whether a harness can improve itself from its own logs. <Link href="/blog/xtron_self_evolving_harness" className="border-b border-lab-accent/30 hover:border-lab-accent hover:text-lab-accent transition-colors">Xtron</Link>, our self-evolving coding harness, is the ongoing experiment here.
+            We are currently focused on <span className="text-lab-accent italic">agent harnesses</span>, <span className="text-lab-accent italic">self-improvement</span> and <span className="text-lab-accent italic">reinforcement learning</span>.
           </p>
           <p className="font-sans text-lab-text/70 leading-relaxed max-w-2xl">
-            On the model side, we are working through reinforcement learning, from policy gradients to how reasoning and coding agents are trained with methods like GRPO and SWE-RL. The goal is real depth in how these systems learn and operate, not repeating what papers claim.
+            We study how the loop, context and memory around a model shape an agent&apos;s cost and reliability, whether a harness can improve itself from its own logs (<Link href="/blog/xtron_self_evolving_harness" className="border-b border-lab-accent/30 hover:border-lab-accent hover:text-lab-accent transition-colors">Xtron</Link> is our ongoing experiment), and how reasoning and coding agents are trained with RL.
           </p>
         </div>
       </Section>

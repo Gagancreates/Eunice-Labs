@@ -9,7 +9,6 @@
   --lab-text: #1a1a1a;
   --lab-accent: #8b4513;
   --lab-card: #ffffff;
-  --lab-grid: rgba(139, 69, 19, 0.05);
 }
 
 .dark {
@@ -17,7 +16,6 @@
   --lab-text: #f0e9e0;
   --lab-accent: #c98a4b;
   --lab-card: #241f1a;
-  --lab-grid: rgba(240, 233, 224, 0.04);
 }
 
 @theme inline {
@@ -43,13 +41,26 @@
 
   body {
     background-color: var(--lab-bg);
-    background-image:
-      linear-gradient(var(--lab-grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--lab-grid) 1px, transparent 1px);
-    background-size: 50px 50px;
     color: var(--lab-text);
     font-family: "Inter", sans-serif;
     transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  /* Halftone clouds behind every page, tinted with the accent colour */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-color: var(--lab-accent);
+    opacity: 0.13;
+    mask: url("/textures/clouds.png") 0 0 / 896px;
+  }
+
+  /* Fainter behind long-form posts, so the text stays easy to read */
+  body:has(article)::before {
+    opacity: 0.06;
   }
 }
 

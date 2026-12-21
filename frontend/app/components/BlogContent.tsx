@@ -336,6 +336,7 @@ const BlogContent: React.FC<BlogContentProps> = ({ content }) => {
           border-bottom: 1px solid #e0e0e0;
           border-right: 1px solid #e8e8e8;
           background: white;
+          color: #2a2a2a;
         }
 
         .markdown-content td:last-child {
@@ -452,8 +453,32 @@ const BlogContent: React.FC<BlogContentProps> = ({ content }) => {
           border-color: rgba(240, 233, 224, 0.12);
         }
 
-        .dark .markdown-content table tr:nth-child(even) {
-          background: rgba(255, 255, 255, 0.02);
+        .dark .markdown-content em {
+          color: #e6ddd2;
+        }
+
+        .dark .markdown-content table {
+          background: #241f1a;
+          border-color: rgba(240, 233, 224, 0.14);
+          box-shadow: none;
+        }
+
+        .dark .markdown-content th {
+          background: #120f0c;
+          color: #f0e9e0;
+        }
+
+        .dark .markdown-content td {
+          background: #241f1a;
+          color: #e6ddd2;
+        }
+
+        .dark .markdown-content tbody tr:nth-child(even) td {
+          background: #2b251f;
+        }
+
+        .dark .markdown-content tbody tr:hover td {
+          background: #332b24;
         }
 
         .dark .markdown-content img {

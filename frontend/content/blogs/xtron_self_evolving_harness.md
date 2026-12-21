@@ -1,6 +1,6 @@
 # Xtron: Building a Self-Evolving Coding Harness
 
-![Xtron in numbers: 4 fixes proposed, 0 proven, 53% saved by one fixed rule](/blog-images/xtron-summary.svg "mobile:/blog-images/xtron-summary.mobile.svg")
+![Xtron so far: 53% cheaper on the biggest session, and 4 fixes the harness proposed and trialed on its own](/blog-images/xtron-summary.svg "mobile:/blog-images/xtron-summary.mobile.svg")
 
 What if your coding agent got a little better every time you used it? Not by fine-tuning the model, just by learning from its own logs: noticing where it keeps wasting tokens in *your* repo and quietly fixing that.
 

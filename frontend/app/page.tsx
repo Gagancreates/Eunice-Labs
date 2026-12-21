@@ -4,7 +4,8 @@ import React from 'react';
 import Navigation from './components/Navigation';
 import Section from './components/Section';
 import Footer from './components/Footer';
-import { Mail } from 'lucide-react';
+import { Mail, ArrowUpRight } from 'lucide-react';
+import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 
@@ -42,6 +43,26 @@ const App: React.FC = () => {
         </div>
       </Section>
 
+      {/* Latest Write-up */}
+      <Section id="latest" title="Latest Write-up">
+        <Link
+          href="/blog/xtron_self_evolving_harness"
+          className="group block bg-lab-card p-8 md:p-12 shadow-sm border border-transparent hover:border-lab-accent/20 transition-colors"
+        >
+          <span className="text-xs font-sans uppercase tracking-widest text-lab-text/40">Work in progress · Dec 2026</span>
+          <h3 className="font-serif text-2xl md:text-4xl text-lab-text mt-3 mb-4 leading-tight group-hover:text-lab-accent transition-colors">
+            Xtron: building a self-evolving coding harness
+          </h3>
+          <p className="font-sans text-sm md:text-base text-lab-text/70 leading-relaxed max-w-2xl mb-6">
+            Early results from a harness that evolves from its own session logs. The self-evolving part hasn&apos;t proven a fix yet. One fixed rule, shortening long chats at 200k tokens, cut the biggest session&apos;s cost by about half.
+          </p>
+          <span className="inline-flex items-center gap-2 mt-0 font-sans text-sm text-lab-accent">
+            Read the write-up
+            <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </span>
+        </Link>
+      </Section>
+
       {/* Current Focus */}
       <Section id="focus" title="Current Focus">
         <div className="bg-lab-card p-8 md:p-12 shadow-sm border border-transparent hover:border-lab-accent/10 transition-colors">
@@ -49,7 +70,7 @@ const App: React.FC = () => {
             We are currently focused on <span className="text-lab-accent italic">reinforcement learning</span> — from policy-gradient fundamentals to how modern <span className="text-lab-accent italic">reasoning and coding agents</span> are trained.
           </p>
           <p className="font-sans text-lab-text/70 leading-relaxed max-w-2xl">
-            Alongside that, we are exploring harness engineering and agent memory: how tool-use loops stay reliable over long horizons, and what it actually takes for an agent to remember and build on its own past context. Beyond the hype, the goal is real depth in how these systems learn and operate — not repeating what papers claim.
+            Alongside that, we are exploring harness engineering and agent memory: how tool-use loops stay reliable over long horizons, and what it actually takes for an agent to remember and build on its own past context. Our ongoing experiment here, <Link href="/blog/xtron_self_evolving_harness" className="border-b border-lab-accent/30 hover:border-lab-accent hover:text-lab-accent transition-colors">Xtron</Link>, a self-evolving coding harness, is showing that where the tokens go matters more than what a learner can tune. Beyond the hype, the goal is real depth in how these systems learn and operate — not repeating what papers claim.
           </p>
         </div>
       </Section>

@@ -6,6 +6,8 @@ export interface BlogPost {
   tags: string[];
   readTime: string;
   order: number;
+  /** Social preview image; falls back to the site-wide one */
+  ogImage?: string;
 }
 
 export const blogPosts: BlogPost[] = [
@@ -62,5 +64,15 @@ export const blogPosts: BlogPost[] = [
     tags: ['Reinforcement Learning', 'GRPO', 'Code Models'],
     readTime: '18 min',
     order: 6
+  },
+  {
+    slug: 'xtron_self_evolving_harness',
+    title: 'Xtron: Building a Self-Evolving Coding Harness',
+    date: 'Dec 2026',
+    description: 'Early results from a self-evolving harness that learns from its own logs, still a work in progress. The learner has proven nothing yet; one fixed rule, shortening long chats at 200k tokens, cut the biggest session cost by about 53%.',
+    tags: ['Agents', 'Harness Engineering', 'Work in Progress'],
+    readTime: '9 min',
+    order: 7,
+    ogImage: '/blog-images/xtron-og.png'
   }
 ];

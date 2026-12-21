@@ -5,7 +5,7 @@ import "./globals.css";
 
 const ebGaramond = EB_Garamond({
   variable: "--font-serif",
-  subsets: ["latin"],
+  subsets: ["latin", "greek"],
   display: "swap",
 });
 

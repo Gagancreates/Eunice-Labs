@@ -4,32 +4,18 @@ import React from 'react';
 import Navigation from './components/Navigation';
 import Section from './components/Section';
 import Footer from './components/Footer';
+import FooterBanner from './components/FooterBanner';
+import Hero from './components/Hero';
 import { Mail, ArrowUpRight } from 'lucide-react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
 
 const App: React.FC = () => {
   return (
     <div className="min-h-screen text-lab-text font-sans selection:bg-lab-accent/20 selection:text-lab-accent">
       <Navigation />
 
-      {/* Hero Section */}
-      <section className="min-h-screen flex flex-col justify-center items-center text-center px-6 relative">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="max-w-5xl mx-auto flex flex-col items-center"
-        >
-          <h1 className="font-serif text-4xl md:text-7xl lg:text-8xl mb-8 text-lab-text tracking-tight text-center leading-none">
-            Eunice Labs
-          </h1>
-          <p className="font-sans text-base md:text-lg lg:text-xl text-lab-text/70 max-w-3xl mx-auto leading-relaxed text-center">
-            Exploring the frontiers of synthetic intelligence through curiosity-driven experimentation.
-          </p>
-        </motion.div>
-      </section>
+      <Hero />
 
       {/* About Section */}
       <Section id="about" title="The Lab">
@@ -91,6 +77,7 @@ const App: React.FC = () => {
         </div>
       </Section>
 
+      <FooterBanner />
       <Footer />
     </div>
   );

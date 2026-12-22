@@ -1,7 +1,7 @@
 import React from 'react';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowLeft, Clock, Calendar } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { blogPosts } from '../../lib/blogs';
 import BlogContent from '../../components/BlogContent';
 import Navigation from '../../components/Navigation';
@@ -94,6 +94,9 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
     publisher: { '@type': 'Organization', name: 'Eunice Labs', url: 'https://eunicelabs.com' },
   };
 
+  const prev = blogPosts.find((p) => p.order === post.order - 1);
+  const next = blogPosts.find((p) => p.order === post.order + 1);
+
   return (
     <div className="min-h-screen text-lab-text">
       <script
@@ -102,57 +105,50 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
       />
       <Navigation />
 
-      {/* Article */}
-      <article className="max-w-4xl mx-auto px-6 pt-7 pb-16 md:pt-32 relative">
-        {/* Back arrow: inline above the title on mobile, floated into the
-            left margin at title level on large screens */}
-        <Link
-          href="/blog"
-          aria-label="Back to Writings"
-          className="group inline-flex text-lab-accent hover:text-lab-text transition-colors mb-8 lg:mb-0 lg:absolute lg:-left-10 lg:top-[5rem]"
-        >
-          <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" />
-        </Link>
+      <article className="max-w-[42rem] mx-auto px-6 pt-7 pb-16 md:pt-32">
+        <header className="mb-6">
+          <Link
+            href="/blog"
+            className="group inline-flex items-center gap-2 font-sans text-xs uppercase tracking-[0.2em] text-lab-text/60 hover:text-lab-accent transition-colors mb-6"
+          >
+            <ArrowLeft size={13} className="group-hover:-translate-x-1 transition-transform" /> Writings
+          </Link>
+          <p className="font-sans text-[11px] uppercase tracking-[0.2em] text-lab-accent">
+            {post.date} · {post.readTime}
+            {post.tags.length > 0 && <span className="text-lab-text/40"> · {post.tags.slice(0, 3).join(' · ')}</span>}
+          </p>
+        </header>
 
-        {/* Markdown content will have the H1 title */}
-
-        {/* Content */}
+        {/* The markdown supplies the H1 title */}
         <BlogContent content={post.content} />
 
-        {/* Navigation */}
-        <div className="mt-16 pt-8 border-t border-lab-accent/20">
-          <div className="flex justify-between items-center">
-            {post.order > 1 ? (
-              <Link
-                href={`/blog/${blogPosts.find(p => p.order === post.order - 1)?.slug}`}
-                className="group flex items-center gap-2 text-lab-accent hover:text-lab-text transition-colors"
-              >
-                <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" />
-                <div>
-                  <div className="text-xs uppercase tracking-wider text-lab-text/50 mb-1">Previous</div>
-                  <div className="font-serif text-base">
-                    {blogPosts.find(p => p.order === post.order - 1)?.title}
-                  </div>
-                </div>
-              </Link>
-            ) : <div></div>}
-
-            {post.order < blogPosts.length ? (
-              <Link
-                href={`/blog/${blogPosts.find(p => p.order === post.order + 1)?.slug}`}
-                className="group flex items-center gap-2 text-lab-accent hover:text-lab-text transition-colors text-right"
-              >
-                <div>
-                  <div className="text-xs uppercase tracking-wider text-lab-text/50 mb-1">Next</div>
-                  <div className="font-serif text-base">
-                    {blogPosts.find(p => p.order === post.order + 1)?.title}
-                  </div>
-                </div>
-                <ArrowLeft size={18} className="rotate-180 group-hover:translate-x-1 transition-transform" />
-              </Link>
-            ) : <div></div>}
-          </div>
-        </div>
+        <nav
+          aria-label="More writings"
+          className="mt-16 grid sm:grid-cols-2 border-y border-lab-accent/20 divide-y sm:divide-y-0 sm:divide-x divide-lab-accent/20"
+        >
+          {prev ? (
+            <Link href={`/blog/${prev.slug}`} className="group block py-5 sm:pr-6">
+              <span className="flex items-center gap-2 font-sans text-[11px] uppercase tracking-[0.2em] text-lab-text/45 mb-1">
+                <ArrowLeft size={12} className="group-hover:-translate-x-1 transition-transform" /> Previous
+              </span>
+              <span className="font-serif text-lg leading-snug text-lab-text group-hover:text-lab-accent transition-colors">
+                {prev.title}
+              </span>
+            </Link>
+          ) : (
+            <span className="hidden sm:block" />
+          )}
+          {next && (
+            <Link href={`/blog/${next.slug}`} className="group block py-5 sm:pl-6 sm:text-right">
+              <span className="flex sm:justify-end items-center gap-2 font-sans text-[11px] uppercase tracking-[0.2em] text-lab-text/45 mb-1">
+                Next <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
+              </span>
+              <span className="font-serif text-lg leading-snug text-lab-text group-hover:text-lab-accent transition-colors">
+                {next.title}
+              </span>
+            </Link>
+          )}
+        </nav>
       </article>
 
       <Footer />

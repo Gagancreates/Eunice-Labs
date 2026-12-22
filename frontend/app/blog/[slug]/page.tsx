@@ -105,7 +105,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
       />
       <Navigation />
 
-      <article className="max-w-[42rem] mx-auto px-6 pt-7 pb-16 md:pt-32">
+      <article className="max-w-[48rem] mx-auto px-6 pt-7 pb-16 md:pt-32">
         <header className="mb-6">
           <Link
             href="/blog"

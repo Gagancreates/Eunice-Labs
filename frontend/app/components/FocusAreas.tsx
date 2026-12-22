@@ -6,12 +6,12 @@ const linkClass =
 
 const AREAS: { letter: string; title: string; body: React.ReactNode }[] = [
   {
-    letter: 'Α',
+    letter: 'I',
     title: 'Agent harnesses',
     body: 'How the loop, context and memory around a model shape an agent’s cost and reliability.',
   },
   {
-    letter: 'Β',
+    letter: 'II',
     title: 'Self-improvement',
     body: (
       <>
@@ -24,18 +24,18 @@ const AREAS: { letter: string; title: string; body: React.ReactNode }[] = [
     ),
   },
   {
-    letter: 'Γ',
+    letter: 'III',
     title: 'Reinforcement learning',
     body: 'How reasoning and coding agents are trained, from policy gradients to GRPO.',
   },
 ];
 
-/** The three research threads, numbered with Greek letters. */
+/** The three research threads, numbered with Roman numerals. */
 const FocusAreas: React.FC = () => (
   <div className="grid md:grid-cols-3 border-y border-lab-accent/20 md:divide-x divide-y md:divide-y-0 divide-lab-accent/20">
     {AREAS.map(({ letter, title, body }) => (
       <div key={title} className="py-8 md:py-10 md:px-8 first:md:pl-0 last:md:pr-0">
-        <span lang="el" className="block font-serif text-5xl md:text-6xl text-lab-accent leading-none">
+        <span className="block font-serif text-5xl md:text-6xl text-lab-accent leading-none">
           {letter}
         </span>
         <h3 className="font-serif text-xl md:text-2xl text-lab-text mt-5 mb-3">{title}</h3>

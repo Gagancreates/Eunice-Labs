@@ -19,12 +19,12 @@ export default function ResourcesPage() {
           intro="Important papers I have read and GitHub repos which contain code implementations."
         />
 
-        <h2 className="font-sans text-xs uppercase tracking-[0.2em] text-lab-accent mb-4">Papers</h2>
+        <h2 className="font-sans text-xs uppercase tracking-[0.2em] text-lab-accent mb-3">Papers</h2>
         <ResourceList items={papers} initialCount={5} />
 
         {others.length > 0 && (
           <>
-            <h2 className="font-sans text-xs uppercase tracking-[0.2em] text-lab-accent mb-4 mt-16">
+            <h2 className="font-sans text-xs uppercase tracking-[0.2em] text-lab-accent mb-3 mt-12">
               Tutorials &amp; Code
             </h2>
             <ResourceList items={others} />

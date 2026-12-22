@@ -26,7 +26,7 @@ const LatestWriteup: React.FC = () => (
     </div>
     <div className="flex flex-col p-8 md:p-10">
       <span className="font-sans text-[11px] uppercase tracking-[0.2em] text-lab-accent">
-        Work in progress · Dec 2026
+        Dec 2026
       </span>
       <h3 className="font-serif text-3xl md:text-[2.6rem] text-lab-text mt-4 mb-4 leading-[1.05] tracking-tight">
         Xtron: building a self&#8209;evolving coding harness

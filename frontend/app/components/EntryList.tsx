@@ -6,8 +6,10 @@ export interface Entry {
   key: string;
   title: string;
   description: string;
-  /** Small label above the title: a date, status or type */
-  meta: string;
+  /** Small label: a date, status or type */
+  meta?: string;
+  /** Show the label above the title (default) or on the right of the title line */
+  metaPosition?: 'top' | 'right';
   href: string;
 }
 
@@ -39,12 +41,21 @@ export const EntryRow: React.FC<{ entry: Entry; index: number }> = ({ entry, ind
     <>
       <span className="font-serif text-base md:text-lg text-lab-accent leading-none pt-0.5">{roman(index + 1)}</span>
       <div className="min-w-0">
-        <span className="block font-sans text-[11px] uppercase tracking-[0.2em] text-lab-text/45 mb-1">
-          {entry.meta}
-        </span>
-        <h2 className="font-serif text-lg md:text-2xl text-lab-text leading-snug tracking-tight group-hover:text-lab-accent transition-colors">
-          {entry.title}
-        </h2>
+        {entry.meta && entry.metaPosition !== 'right' && (
+          <span className="block font-sans text-[11px] uppercase tracking-[0.2em] text-lab-text/45 mb-1">
+            {entry.meta}
+          </span>
+        )}
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 className="font-serif text-lg md:text-2xl text-lab-text leading-snug tracking-tight group-hover:text-lab-accent transition-colors">
+            {entry.title}
+          </h2>
+          {entry.meta && entry.metaPosition === 'right' && (
+            <span className="shrink-0 font-sans text-[10px] md:text-[11px] uppercase tracking-[0.18em] text-lab-text/45 whitespace-nowrap">
+              {entry.meta}
+            </span>
+          )}
+        </div>
         <p className="font-sans text-xs md:text-sm text-lab-text/60 leading-relaxed mt-1 max-w-2xl">{entry.description}</p>
       </div>
       <ArrowUpRight

@@ -43,6 +43,7 @@ export default function BlogPage() {
             title: post.title,
             description: post.description,
             meta: post.date,
+            metaPosition: 'right',
             href: `/blog/${post.slug}`,
           }))}
         />

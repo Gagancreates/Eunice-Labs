@@ -27,18 +27,18 @@ interface Experiment {
 
 const experiments: Experiment[] = [
   {
-    title: 'Deep Learning & LLMs — Interactive',
-    status: 'Live',
-    description:
-      'An interactive path through the foundations — tensors to Transformers in 8 lessons, with live visualisations and playgrounds.',
-    href: '/learn',
-  },
-  {
     title: 'Xtron — A Self-Evolving Coding Harness',
     status: 'In progress',
     description:
       'A Pi extension that learns from its own session logs and trials small fixes on and off. Early results: the learner has proven nothing yet, while shortening long chats saved about 53%.',
     href: '/blog/xtron_self_evolving_harness',
+  },
+  {
+    title: 'Deep Learning & LLMs — Interactive',
+    status: 'Live',
+    description:
+      'An interactive path through the foundations — tensors to Transformers in 8 lessons, with live visualisations and playgrounds.',
+    href: '/learn',
   },
 ];
 
@@ -57,7 +57,6 @@ export default function ExperimentsPage() {
             key: exp.href,
             title: exp.title,
             description: exp.description,
-            meta: exp.status,
             href: exp.href,
           }))}
         />

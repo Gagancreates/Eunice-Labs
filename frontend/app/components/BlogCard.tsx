@@ -59,7 +59,7 @@ const BlogCard: React.FC<BlogCardProps> = ({ post, index }) => {
             </div>
             <ArrowUpRight
               size={15}
-              className="text-lab-accent opacity-0 group-hover:opacity-100 transition-opacity transform group-hover:translate-x-1 group-hover:-translate-y-1"
+              className="text-lab-accent opacity-0 group-hover:opacity-100 transition-opacity transform"
             />
           </div>
         </div>

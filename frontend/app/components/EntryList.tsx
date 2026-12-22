@@ -60,7 +60,7 @@ export const EntryRow: React.FC<{ entry: Entry; index: number }> = ({ entry, ind
       </div>
       <ArrowUpRight
         aria-hidden="true"
-        className="w-4 h-4 md:w-5 md:h-5 mt-0.5 text-lab-text/30 group-hover:text-lab-accent transition-all group-hover:translate-x-1 group-hover:-translate-y-1"
+        className="w-4 h-4 md:w-5 md:h-5 mt-0.5 text-lab-text/30 group-hover:text-lab-accent transition-all"
       />
     </>
   );

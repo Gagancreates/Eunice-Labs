@@ -111,7 +111,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
             href="/blog"
             className="group inline-flex items-center gap-2 font-sans text-xs uppercase tracking-[0.2em] text-lab-text/60 hover:text-lab-accent transition-colors mb-6"
           >
-            <ArrowLeft size={13} className="group-hover:-translate-x-1 transition-transform" /> Writings
+            <ArrowLeft size={13} /> Writings
           </Link>
           <p className="font-sans text-[11px] uppercase tracking-[0.2em] text-lab-accent">
             {post.date} · {post.readTime}
@@ -129,7 +129,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           {prev ? (
             <Link href={`/blog/${prev.slug}`} className="group block py-5 sm:pr-6">
               <span className="flex items-center gap-2 font-sans text-[11px] uppercase tracking-[0.2em] text-lab-text/45 mb-1">
-                <ArrowLeft size={12} className="group-hover:-translate-x-1 transition-transform" /> Previous
+                <ArrowLeft size={12} /> Previous
               </span>
               <span className="font-serif text-lg leading-snug text-lab-text group-hover:text-lab-accent transition-colors">
                 {prev.title}
@@ -141,7 +141,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
           {next && (
             <Link href={`/blog/${next.slug}`} className="group block py-5 sm:pl-6 sm:text-right">
               <span className="flex sm:justify-end items-center gap-2 font-sans text-[11px] uppercase tracking-[0.2em] text-lab-text/45 mb-1">
-                Next <ArrowRight size={12} className="group-hover:translate-x-1 transition-transform" />
+                Next <ArrowRight size={12} />
               </span>
               <span className="font-serif text-lg leading-snug text-lab-text group-hover:text-lab-accent transition-colors">
                 {next.title}

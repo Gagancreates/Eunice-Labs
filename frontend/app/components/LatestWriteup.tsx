@@ -37,7 +37,7 @@ const LatestWriteup: React.FC = () => (
       <div className="greek-key h-3 mt-8 mb-6 text-lab-accent/40 [mask-size:12px_12px]" aria-hidden="true" />
       <span className="mt-auto inline-flex items-center gap-2 font-sans text-xs uppercase tracking-[0.2em] text-lab-text group-hover:text-lab-accent transition-colors">
         Read the write-up
-        <ArrowUpRight size={14} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+        <ArrowUpRight size={14} className="transition-transform" />
       </span>
     </div>
   </Link>

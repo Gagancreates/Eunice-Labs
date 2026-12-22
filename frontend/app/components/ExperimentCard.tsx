@@ -48,7 +48,7 @@ const ExperimentCard: React.FC<ExperimentCardProps> = ({ experiment, index }) =>
         href={experiment.link} 
         className="inline-flex items-center text-sm font-semibold text-lab-text group-hover:text-lab-accent transition-colors mt-auto"
       >
-        View Project <ArrowRight size={15} className="ml-1 group-hover:translate-x-1 transition-transform" />
+        View Project <ArrowRight size={15} className="ml-1" />
       </a>
     </motion.div>
   );

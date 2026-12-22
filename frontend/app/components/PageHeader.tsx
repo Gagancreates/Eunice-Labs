@@ -14,7 +14,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({ title, intro }) => (
       href="/"
       className="group inline-flex items-center gap-2 font-sans text-xs uppercase tracking-[0.2em] text-lab-text/60 hover:text-lab-accent transition-colors mb-6"
     >
-      <ArrowLeft size={13} className="group-hover:-translate-x-1 transition-transform" /> Home
+      <ArrowLeft size={13} /> Home
     </Link>
     <h1 className="font-serif text-4xl md:text-5xl text-lab-text uppercase tracking-tight leading-none">
       {title}

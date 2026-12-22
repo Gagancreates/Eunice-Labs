@@ -43,7 +43,7 @@ const ConnectLinks: React.FC = () => (
             </span>
             <ArrowUpRight
               aria-hidden="true"
-              className="row-start-1 row-span-2 md:row-span-1 col-start-2 md:col-start-3 w-6 h-6 md:w-8 md:h-8 text-lab-text/40 group-hover:text-lab-accent transition-all group-hover:translate-x-1 group-hover:-translate-y-1"
+              className="row-start-1 row-span-2 md:row-span-1 col-start-2 md:col-start-3 w-6 h-6 md:w-8 md:h-8 text-lab-text/40 group-hover:text-lab-accent transition-all"
             />
           </a>
         </li>

@@ -27,6 +27,13 @@ interface Experiment {
 
 const experiments: Experiment[] = [
   {
+    title: 'A Voice Model That Speaks Like Me',
+    status: 'Live',
+    description:
+      'A LoRA on VoxCPM2, trained on 23 minutes of one voice until it no longer needed a reference clip. With audio comparisons, an eval that can hear an accent, and an API on Modal.',
+    href: '/blog/voice_finetune',
+  },
+  {
     title: 'Xtron — A Self-Evolving Coding Harness',
     status: 'In progress',
     description:

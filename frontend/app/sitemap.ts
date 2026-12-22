@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/learn`, priority: 0.8 },
     { url: `${baseUrl}/experiments`, priority: 0.8 },
     { url: `${baseUrl}/resources`, priority: 0.6 },
+    { url: `${baseUrl}/resources/voice-reading-script`, priority: 0.5 },
   ];
 
   const blogPages: MetadataRoute.Sitemap = blogPosts.map((post) => ({

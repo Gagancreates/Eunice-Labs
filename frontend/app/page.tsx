@@ -29,8 +29,8 @@ const App: React.FC = () => {
         </div>
       </Section>
 
-      {/* Latest Write-up */}
-      <Section id="latest" title="Latest Write-up">
+      {/* Latest Write-ups */}
+      <Section id="latest" title="Latest Write-ups">
         <LatestWriteup />
       </Section>
 

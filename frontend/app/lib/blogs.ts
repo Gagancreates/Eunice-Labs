@@ -74,5 +74,14 @@ export const blogPosts: BlogPost[] = [
     readTime: '9 min',
     order: 7,
     ogImage: '/blog-images/xtron-og.png'
+  },
+  {
+    slug: 'voice_finetune',
+    title: 'I Fine-Tuned a Model to Speak Like Me',
+    date: 'Dec 2026',
+    description: 'Training a LoRA on 23 minutes of my own voice until it no longer needed a reference clip: the data, the accent problem, an eval that agrees with my ears, and the API.',
+    tags: ['Voice', 'Fine-Tuning', 'LoRA'],
+    readTime: '8 min',
+    order: 8
   }
 ];

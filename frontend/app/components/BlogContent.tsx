@@ -6,6 +6,8 @@ import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import rehypeHighlight from 'rehype-highlight';
+import { renderFigure } from './BlogFigures';
+import './blogFigures.css';
 import 'katex/dist/katex.min.css';
 import 'highlight.js/styles/github-dark.css';
 
@@ -30,6 +32,13 @@ const markdownComponents: Components = {
         {img}
       </picture>
     );
+  },
+  // Fenced blocks such as ```voices and ```bars are drawn as figures (see BlogFigures.tsx)
+  pre: ({ children }) => {
+    const code = React.isValidElement<{ className?: string; children?: React.ReactNode }>(children) ? children.props : undefined;
+    const language = code?.className?.match(/language-(\w+)/)?.[1];
+    const figure = typeof code?.children === 'string' ? renderFigure(language, code.children) : null;
+    return figure ?? <pre>{children}</pre>;
   },
   // Wide tables scroll sideways on phones instead of squashing their columns
   table: ({ children }) => (

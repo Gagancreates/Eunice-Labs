@@ -6,8 +6,9 @@ import Section from './components/Section';
 import Footer from './components/Footer';
 import FooterBanner from './components/FooterBanner';
 import Hero from './components/Hero';
-import { Mail, ArrowUpRight } from 'lucide-react';
-import Link from 'next/link';
+import LatestWriteup from './components/LatestWriteup';
+import FocusAreas from './components/FocusAreas';
+import { Mail } from 'lucide-react';
 import Image from 'next/image';
 
 const App: React.FC = () => {
@@ -31,34 +32,12 @@ const App: React.FC = () => {
 
       {/* Latest Write-up */}
       <Section id="latest" title="Latest Write-up">
-        <Link
-          href="/blog/xtron_self_evolving_harness"
-          className="group block bg-lab-card p-8 md:p-12 shadow-sm border border-transparent hover:border-lab-accent/20 transition-colors"
-        >
-          <span className="text-xs font-sans uppercase tracking-widest text-lab-text/40">Work in progress · Dec 2026</span>
-          <h3 className="font-serif text-2xl md:text-4xl text-lab-text mt-3 mb-4 leading-tight group-hover:text-lab-accent transition-colors">
-            Xtron: building a self-evolving coding harness
-          </h3>
-          <p className="font-sans text-sm md:text-base text-lab-text/70 leading-relaxed max-w-2xl mb-6">
-            Early results from a harness that evolves from its own session logs. The self-evolving part hasn&apos;t proven a fix yet. One fixed rule, shortening long chats at 200k tokens, cut the biggest session&apos;s cost by about half.
-          </p>
-          <span className="inline-flex items-center gap-2 mt-0 font-sans text-sm text-lab-accent">
-            Read the write-up
-            <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </span>
-        </Link>
+        <LatestWriteup />
       </Section>
 
       {/* Current Focus */}
       <Section id="focus" title="Current Focus">
-        <div className="bg-lab-card p-8 md:p-12 shadow-sm border border-transparent hover:border-lab-accent/10 transition-colors">
-          <p className="font-serif text-lg md:text-2xl leading-relaxed text-lab-text mb-6">
-            We are currently focused on <span className="text-lab-accent italic">agent harnesses</span>, <span className="text-lab-accent italic">self-improvement</span> and <span className="text-lab-accent italic">reinforcement learning</span>.
-          </p>
-          <p className="font-sans text-lab-text/70 leading-relaxed max-w-2xl">
-            We study how the loop, context and memory around a model shape an agent&apos;s cost and reliability, whether a harness can improve itself from its own logs (<Link href="/blog/xtron_self_evolving_harness" className="border-b border-lab-accent/30 hover:border-lab-accent hover:text-lab-accent transition-colors">Xtron</Link> is our ongoing experiment), and how reasoning and coding agents are trained with RL.
-          </p>
-        </div>
+        <FocusAreas />
       </Section>
 
       {/* Connect */}

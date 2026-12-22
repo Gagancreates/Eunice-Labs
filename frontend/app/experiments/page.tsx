@@ -50,7 +50,6 @@ export default function ExperimentsPage() {
       <main className="max-w-4xl mx-auto px-6 pt-7 pb-16 md:pt-36 md:pb-24">
         <PageHeader
           title="Experiments"
-          art={{ src: '/hero/bucephalus.webp', focusX: 0.4, focusY: 0.3 }}
         />
 
         <EntryList

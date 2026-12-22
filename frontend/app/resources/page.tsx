@@ -17,7 +17,6 @@ export default function ResourcesPage() {
         <PageHeader
           title="Resources"
           intro="Important papers I have read and GitHub repos which contain code implementations."
-          art={{ src: '/hero/alexander.webp', focusX: 0.5, focusY: 0.35 }}
         />
 
         <h2 className="font-sans text-xs uppercase tracking-[0.2em] text-lab-accent mb-4">Papers</h2>

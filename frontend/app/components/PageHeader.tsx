@@ -7,7 +7,7 @@ interface PageHeaderProps {
   intro?: string;
 }
 
-/** Shared header for the section pages: big serif title over a Greek key rule. */
+/** Shared header for the section pages: big serif title . */
 const PageHeader: React.FC<PageHeaderProps> = ({ title, intro }) => (
   <header className="mb-8 md:mb-10">
     <Link
@@ -22,7 +22,6 @@ const PageHeader: React.FC<PageHeaderProps> = ({ title, intro }) => (
     {intro && (
       <p className="font-sans text-sm md:text-base text-lab-text/65 leading-relaxed max-w-xl mt-3">{intro}</p>
     )}
-    <div className="greek-key h-3 mt-6 text-lab-accent/50 [mask-size:12px_12px]" aria-hidden="true" />
   </header>
 );
 

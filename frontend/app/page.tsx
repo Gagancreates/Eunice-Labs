@@ -8,8 +8,7 @@ import FooterBanner from './components/FooterBanner';
 import Hero from './components/Hero';
 import LatestWriteup from './components/LatestWriteup';
 import FocusAreas from './components/FocusAreas';
-import { Mail } from 'lucide-react';
-import Image from 'next/image';
+import ConnectLinks from './components/ConnectLinks';
 
 const App: React.FC = () => {
   return (
@@ -42,18 +41,7 @@ const App: React.FC = () => {
 
       {/* Connect */}
       <Section id="connect" title="Connect">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 text-center md:text-left">
-          <a href="https://huggingface.co/Eunice-Labs" target="_blank" rel="noopener noreferrer" className="group flex flex-col items-center md:items-start p-6 bg-lab-card shadow-sm hover:shadow-md transition-all">
-            <Image src="/hf-logo.svg" alt="" width={28} height={28} className="mb-4" />
-            <h3 className="font-serif text-base md:text-lg mb-2">Hugging Face</h3>
-            <p className="text-sm text-lab-text/50 font-sans">Models, datasets & open research</p>
-          </a>
-          <a href="mailto:gagan@eunicelabs.com" className="group flex flex-col items-center md:items-start p-6 bg-lab-card shadow-sm hover:shadow-md transition-all">
-            <Mail className="w-7 h-7 text-lab-text mb-4 group-hover:text-lab-accent transition-colors" />
-            <h3 className="font-serif text-base md:text-lg mb-2">Email</h3>
-            <p className="text-sm text-lab-text/50 font-sans">Collaborations & inquiries</p>
-          </a>
-        </div>
+        <ConnectLinks />
       </Section>
 
       <FooterBanner />

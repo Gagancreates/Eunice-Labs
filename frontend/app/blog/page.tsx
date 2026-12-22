@@ -1,9 +1,8 @@
 import React from 'react';
-import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
 import { blogPosts } from '../lib/blogs';
 import Navigation from '../components/Navigation';
 import PageHeader from '../components/PageHeader';
+import EntryList from '../components/EntryList';
 import Footer from '../components/Footer';
 
 export const metadata = {
@@ -34,29 +33,20 @@ export default function BlogPage() {
       <Navigation />
 
       <main className="max-w-4xl mx-auto px-6 pt-7 pb-16 md:pt-36 md:pb-24">
-        <PageHeader title="Writings" />
+        <PageHeader
+          title="Writings"
+          art={{ src: '/hero/issus.webp', focusX: 0.55, focusY: 0.4 }}
+        />
 
-        <div>
-          {posts.map((post) => (
-            <Link key={post.slug} href={`/blog/${post.slug}`} className="group block py-6">
-              <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-1 md:gap-6">
-                <span className="font-serif text-base md:text-xl text-lab-text group-hover:text-lab-accent transition-colors">
-                  {post.title}
-                </span>
-                <span className="flex items-center gap-3 text-xs font-sans uppercase tracking-widest text-lab-text/40 shrink-0">
-                  {post.date}
-                  <ArrowUpRight
-                    size={13}
-                    className="text-lab-accent opacity-0 group-hover:opacity-100 transition-opacity"
-                  />
-                </span>
-              </div>
-              <p className="font-sans text-xs md:text-sm text-lab-text/60 mt-1 max-w-2xl">
-                {post.description}
-              </p>
-            </Link>
-          ))}
-        </div>
+        <EntryList
+          entries={posts.map((post) => ({
+            key: post.slug,
+            title: post.title,
+            description: post.description,
+            meta: post.date,
+            href: `/blog/${post.slug}`,
+          }))}
+        />
       </main>
 
       <Footer />

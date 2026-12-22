@@ -1,9 +1,8 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
 import Navigation from '../components/Navigation';
 import PageHeader from '../components/PageHeader';
+import EntryList from '../components/EntryList';
 import Footer from '../components/Footer';
 
 export const metadata: Metadata = {
@@ -49,27 +48,20 @@ export default function ExperimentsPage() {
       <Navigation />
 
       <main className="max-w-4xl mx-auto px-6 pt-7 pb-16 md:pt-36 md:pb-24">
-        <PageHeader title="Experiments" />
+        <PageHeader
+          title="Experiments"
+          art={{ src: '/hero/bucephalus.webp', focusX: 0.4, focusY: 0.3 }}
+        />
 
-        <div>
-          {experiments.map((exp) => (
-            <Link key={exp.href} href={exp.href} className="group block py-6">
-              <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-1 md:gap-6">
-                <span className="font-serif text-base md:text-xl text-lab-text group-hover:text-lab-accent transition-colors">
-                  {exp.title}
-                </span>
-                <span className="flex items-center gap-3 text-xs font-sans uppercase tracking-widest text-lab-text/40 shrink-0">
-                  {exp.status}
-                  <ArrowUpRight
-                    size={13}
-                    className="text-lab-accent opacity-0 group-hover:opacity-100 transition-opacity"
-                  />
-                </span>
-              </div>
-              <p className="font-sans text-xs md:text-sm text-lab-text/60 mt-1 max-w-2xl">{exp.description}</p>
-            </Link>
-          ))}
-        </div>
+        <EntryList
+          entries={experiments.map((exp) => ({
+            key: exp.href,
+            title: exp.title,
+            description: exp.description,
+            meta: exp.status,
+            href: exp.href,
+          }))}
+        />
       </main>
 
       <Footer />

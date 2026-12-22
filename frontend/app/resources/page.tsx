@@ -17,14 +17,15 @@ export default function ResourcesPage() {
         <PageHeader
           title="Resources"
           intro="Important papers I have read and GitHub repos which contain code implementations."
+          art={{ src: '/hero/alexander.webp', focusX: 0.5, focusY: 0.35 }}
         />
 
-        <h2 className="font-serif text-lg md:text-xl font-semibold text-lab-text mb-4">Papers</h2>
+        <h2 className="font-sans text-xs uppercase tracking-[0.2em] text-lab-accent mb-4">Papers</h2>
         <ResourceList items={papers} initialCount={5} />
 
         {others.length > 0 && (
           <>
-            <h2 className="font-serif text-lg md:text-xl font-semibold text-lab-text mb-4 mt-14">
+            <h2 className="font-sans text-xs uppercase tracking-[0.2em] text-lab-accent mb-4 mt-16">
               Tutorials &amp; Code
             </h2>
             <ResourceList items={others} />

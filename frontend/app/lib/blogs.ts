@@ -82,6 +82,7 @@ export const blogPosts: BlogPost[] = [
     description: 'Training a LoRA on 23 minutes of my own voice until it no longer needed a reference clip: the data, the accent problem, an eval that agrees with my ears, and the API.',
     tags: ['Voice', 'Fine-Tuning', 'LoRA'],
     readTime: '8 min',
-    order: 8
+    order: 8,
+    ogImage: '/blog-images/voice-finetune-og.png'
   }
 ];

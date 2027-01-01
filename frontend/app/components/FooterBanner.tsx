@@ -11,7 +11,9 @@ const paintBanner: HalftonePaint = async (ctx, cols, rows, { solid, dark }) => {
   // Tall (phone) banners stack the name on two lines
   const lines = rows > cols * 0.6 ? ['EUNICE', 'LABS'] : ['EUNICE LABS'];
   ctx.font = '600 100px "EB Garamond", serif';
-  const size = (100 * cols * 0.92) / ctx.measureText(lines[0]).width;
+  // One-line banners get 8% side margins, matched by the footer's lg:px-[8vw]
+  const fill = lines.length > 1 ? 0.92 : 0.84;
+  const size = (100 * cols * fill) / ctx.measureText(lines[0]).width;
   const lineHeight = size * 0.78;
   const baseline = rows * 0.96;
   const nameTop = baseline - lineHeight * (lines.length - 1) - size * 0.66;

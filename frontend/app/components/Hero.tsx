@@ -10,7 +10,9 @@ const paintAlexander: HalftonePaint = async (ctx, cols, rows) => {
   const scale = Math.min(cols / img.width, rows / img.height);
   const w = img.width * scale;
   const h = img.height * scale;
-  ctx.drawImage(img, cols - w, rows - h, w, h);
+  // Centred under the title on phones and tablets, right-aligned beside it on desktop
+  const x = window.matchMedia('(min-width: 1024px)').matches ? cols - w : (cols - w) / 2;
+  ctx.drawImage(img, x, rows - h, w, h);
 };
 
 const Hero: React.FC = () => (
@@ -24,10 +26,10 @@ const Hero: React.FC = () => (
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, ease: 'easeOut' }}
-      className="relative w-full max-w-7xl mx-auto px-6 md:px-12 pt-28 lg:pt-0 pointer-events-none"
+      className="relative w-full max-w-7xl mx-auto px-6 md:px-12 h-[44svh] pt-[10svh] flex items-center justify-center text-center lg:block lg:h-auto lg:pt-0 lg:text-left pointer-events-none"
     >
-      <h1 className="font-serif text-lab-text leading-none tracking-tight">
-        <span className="block text-6xl sm:text-8xl lg:text-[7rem] xl:text-[9rem] -ml-1">
+      <h1 className="font-serif text-lab-text leading-[0.85] lg:leading-none tracking-tight">
+        <span className="block text-[min(16vw,12svh)] lg:text-[7rem] xl:text-[9rem] lg:-ml-1">
           EUNICE <br />
           LABS
         </span>

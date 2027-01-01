@@ -11,13 +11,13 @@ interface SectionProps {
 
 const Section: React.FC<SectionProps> = ({ id, title, children }) => {
   return (
-    <section id={id} className="py-20 md:py-32 px-6 scroll-mt-24">
+    <section id={id} className="py-14 md:py-32 px-6 scroll-mt-24">
       <div className="max-w-4xl mx-auto">
         <motion.h2
           initial={{ opacity: 0, x: -20 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          className="font-serif text-xl md:text-3xl text-lab-text mb-12"
+          className="font-serif text-xl md:text-3xl text-lab-text mb-7 md:mb-12"
         >
           {title}
         </motion.h2>

@@ -54,6 +54,11 @@ const Halftone: React.FC<HalftoneProps> = ({ paint, cell: maxCell = 8, minCols =
     let start = 0;
     let visible = false;
     let alive = true;
+    // Last box we actually built for, so mobile toolbar show/hide (which fires
+    // ResizeObserver without really changing the layout) can't repaint the
+    // picture at a new scale mid-scroll.
+    let builtW = 0;
+    let builtH = 0;
     const mouse = { x: 0, y: 0, power: 0, target: 0 };
 
     const draw = (now: number) => {
@@ -102,8 +107,12 @@ const Halftone: React.FC<HalftoneProps> = ({ paint, cell: maxCell = 8, minCols =
 
     const build = async () => {
       const id = ++run;
-      const { clientWidth: w, clientHeight: h } = canvas;
+      const w = Math.round(canvas.clientWidth);
+      const h = Math.round(canvas.clientHeight);
       if (!w || !h) return;
+      if (w === builtW && h === builtH) return;
+      builtW = w;
+      builtH = h;
       const size = minCols ? Math.min(maxCell, w / minCols) : maxCell;
       const c = Math.ceil(w / size);
       const r = Math.ceil(h / size);
@@ -158,7 +167,11 @@ const Halftone: React.FC<HalftoneProps> = ({ paint, cell: maxCell = 8, minCols =
 
     const sizes = new ResizeObserver(build);
     sizes.observe(canvas);
-    const theme = new MutationObserver(build);
+    const theme = new MutationObserver(() => {
+      builtW = 0;
+      builtH = 0;
+      build();
+    });
     theme.observe(document.documentElement, { attributeFilter: ['class'] });
     const seen = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;

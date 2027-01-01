@@ -32,9 +32,6 @@ const Hero: React.FC = () => (
           LABS
         </span>
       </h1>
-      <p className="font-sans text-base md:text-lg text-lab-text/70 max-w-sm leading-relaxed mt-6">
-        Exploring the frontiers of synthetic intelligence through curiosity-driven experimentation.
-      </p>
     </motion.div>
   </section>
 );
